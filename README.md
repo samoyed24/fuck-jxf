@@ -223,12 +223,12 @@ SMTP 与成功/失败通知开关仍独立生效。
 
 ### 4. 触发时间
 
-已配置为 **每周一北京时间 07:59**（UTC 周日 23:59）自动执行：
+已配置为 **每周一北京时间 04:17**（UTC 周日 20:17，提前并错峰以抵消平台调度延迟）自动执行：
 
 ```yaml
 on:
   schedule:
-    - cron: '59 23 * * 0'   # UTC 周日 23:59 = 北京周一 07:59
+    - cron: '17 20 * * 0'   # UTC 周日 20:17 = 北京周一 04:17
 ```
 
 > **GitHub Actions 的 cron 使用 UTC 时区。**
@@ -242,10 +242,10 @@ on:
 2. 修改 `.github/workflows/signin.yml` 里的 cron 表达式
 3. 提交并推送到默认分支
 
-**北京时间 = UTC + 8**，所以 `北京周一 07:59` 要写成 `UTC 周日 23:59`，星期也要改为周日：
+**北京时间 = UTC + 8**，所以 `北京周一 04:17` 要写成 `UTC 周日 20:17`，星期也要改为周日：
 
 ```yaml
-- cron: '59 23 * * 0'    # 周一 07:59 北京（默认；UTC 为周日）
+- cron: '17 20 * * 0'    # 周一 04:17 北京（默认；UTC 为周日）
 - cron: '0 10 * * 1'     # 周一 18:00 北京
 - cron: '0 1 * * *'      # 每天 09:00 北京
 - cron: '0 1 * * 1,3,5'  # 周一/三/五 09:00 北京
@@ -499,7 +499,7 @@ python signin.py --force    # 忽略「已有记录/行程内」两个跳过条�
 | `.env.example` | 凭据模板（`cp .env.example .env` 后填写） |
 | `.env` | 你的凭据（已被 gitignore） |
 | `requirements.txt` | Python 依赖 |
-| `.github/workflows/signin.yml` | 定时签到（每周一北京时间 07:59） |
+| `.github/workflows/signin.yml` | 定时签到（每周一北京时间 04:17） |
 | `.github/workflows/keepalive.yml` | 保活，防定时任务被自动停用（每月 1 日） |
 | `signin.log` | 运行日志（已被 gitignore） |
 | `.keepalive` | 保活时间戳，由 keepalive.yml 自动更新 |
