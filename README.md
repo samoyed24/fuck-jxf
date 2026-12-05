@@ -15,27 +15,37 @@
 ## 一、GitHub Actions 定时运行
 
 1. **Fork 本仓库**：点击右上角 **Fork** 复制到自己账号下（Secrets 只能配置在自己有写权限的仓库中）。
-
-   ![点击 Fork](docs/fork-1.png)
-   ![确认创建 Fork](docs/fork-2.png)
-
 2. **启用 Actions**：进入 Fork 仓库的 **Actions** 页，点击 **I understand my workflows, go ahead and enable them**，并分别点进「自动签到」和「保活」两个 workflow 点击 **Enable workflow**。
    - GitHub 默认禁用 Fork 仓库的定时任务，且仓库 60 天无提交会自动停用 scheduled workflow；`.github/workflows/keepalive.yml` 会每月 1 日自动提交 `.keepalive` 防止停用。
-
-   ![启用 Actions](docs/action-1.png)
-   ![启用签到 workflow](docs/action-3.png)
-   ![启用保活 workflow](docs/action-2.png)
-
 3. **配置 Secrets**：进入 **Settings → Secrets and variables → Actions → New repository secret**，按下方[环境变量 / Secrets](#环境变量--secrets) 添加凭据与可选通知配置。
-
-   ![进入 Secrets 设置](docs/secret-3.png)
-   ![新建 Secret](docs/secret-2.png)
-   ![填写 Secret](docs/secret-1.png)
-
 4. **手动测试与查看结果**：在 **Actions → 自动签到 → Run workflow** 中可手动触发（支持 `dry_run` 只走流程不提交、`force` 强制打卡），执行结果可在运行详情页的 **Summary** 查看。定时任务默认每周一北京时间 04:17 自动执行。
 
-   ![手动触发](docs/run-manually-1.png)
-   ![查看运行日志](docs/run-manually-2.png)
+<details>
+<summary>展开查看 GitHub 操作截图（Fork / 启用 Actions / Secrets / 手动触发）</summary>
+
+**1. Fork 仓库**
+
+![点击 Fork](docs/fork-1.png)
+![确认创建 Fork](docs/fork-2.png)
+
+**2. 启用 Actions 与 workflows**
+
+![启用 Actions](docs/action-1.png)
+![启用签到 workflow](docs/action-3.png)
+![启用保活 workflow](docs/action-2.png)
+
+**3. 添加 Secrets**
+
+![进入 Secrets 设置](docs/secret-3.png)
+![新建 Secret](docs/secret-2.png)
+![填写 Secret](docs/secret-1.png)
+
+**4. 手动触发与查看摘要**
+
+![手动触发](docs/run-manually-1.png)
+![查看运行日志](docs/run-manually-2.png)
+
+</details>
 
 ### 同步上游更新
 
@@ -93,11 +103,6 @@ python signin.py --force    # 忽略「当天已有记录 / 当前在行程内�
 
 在 [notify.portcloud.online](https://notify.portcloud.online) 使用 GitHub 登录，按控制台引导给对应仓库点 Star（未 Star 返回 `403 STAR_REQUIRED`），添加邮箱/ntfy 渠道并创建 API Key：
 
-![给仓库点 Star](docs/notify-1.png)
-![添加接收邮箱](docs/notify-2.png)
-![创建 API Key](docs/notify-3.png)
-![填写 Portcloud Secret](docs/notify-4.png)
-
 | 变量名 | 默认值 | 说明 |
 |---|---|---|
 | `JXF_PC_KEY` | — | API Key（形如 `pck_xxx`） |
@@ -105,6 +110,16 @@ python signin.py --force    # 忽略「当天已有记录 / 当前在行程内�
 | `JXF_PC_TYPE` | `email` | 非预设模式渠道类型：`email` 或 `ntfy` |
 | `JXF_PC_USE_PRESET` | `false` | 设为 `true` 时使用控制台预设，忽略 `TYPE` / `TO` |
 | `JXF_PC_URL` | `https://notify.portcloud.online` | 站点地址（不带 `/api/v1`），一般无需填写 |
+
+<details>
+<summary>展开查看 Portcloud Notify 配置截图</summary>
+
+![给仓库点 Star](docs/notify-1.png)
+![添加接收邮箱](docs/notify-2.png)
+![创建 API Key](docs/notify-3.png)
+![填写 Portcloud Secret](docs/notify-4.png)
+
+</details>
 
 ### 通知通道 2：SMTP 邮件（可选）
 
