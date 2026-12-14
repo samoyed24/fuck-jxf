@@ -629,24 +629,19 @@ def main() -> int:
             f"将提交坐标 ({lng}, {lat})，但不实际提交")
         return finish(ST_SUCCESS, f"[dry-run] 未实际提交（坐标 {lng}, {lat}）")
 
-    # 预检查：今天已有记录时不提交。
+    # 预检查：今天已有记录时静默跳过。
     #
-    # 业务上视为失败（发失败通知），因为脚本未执行签到动作，且已有记录
-    # 是否被服务端认定无法由此接口判定，需人工核实。
-    # 通常退出码为 0；若通知发送失败则为 1，不改变签到结果。
-    # 要强制提交用 --force。
+    # 配合外部定时服务与 GitHub Actions schedule 双触发时，后执行的任务会
+    # 查到当天已有记录；此处直接视为今天已签到成功并静默退出（不重复提交、
+    # 不发送通知），避免重复打卡与误报告警。要强制提交用 --force。
     if recs and not args.force:
         log(f"今天已有 {len(recs)} 条签到记录：")
         for rec in recs:
             log(f"  id={rec.get('id')} 坐标=({rec.get('lng')}, {rec.get('lat')}) "
                 f"地址={rec.get('address')} 时间={rec.get('createdAt')} "
                 f"isWarning={rec.get('isWarning')}")
-        log("未提交签到（已有记录，无法确认其是否有效）")
-        return finish(
-            ST_FAILURE,
-            f"今天已有 {len(recs)} 条记录，未提交。"
-            "请自行核实该记录是否有效，或加 --force 强制提交"
-        )
+        log("今天已签到，静默跳过（不重复提交、不发送通知）")
+        return 0
 
     # 预检查：今天处于行程（请假/外出）起止日期内时不提交 —— 行程期间无需打卡。
     # 业务上不算失败也不算成功，用 ST_FAILURE 的通知样式带专属文案说明原因；

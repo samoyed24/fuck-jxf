@@ -16,6 +16,10 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: signin
+  cancel-in-progress: false
+
 jobs:
   signin:
     runs-on: ubuntu-latest
