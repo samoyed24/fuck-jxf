@@ -1,8 +1,16 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="fuck-jxf banner" width="720" />
+
 # fuck-jxf
 
-> **⚠️ 仅供学习与技术研究，请勿用于真实考勤打卡。**
+针对 `jlujxf.com` 小程序的技术研究记录，涵盖 HTTP 接口分析、算术验证码 OCR 识别、GitHub Actions 定时兜底与外部 Cron 准时触发。
 
-针对 `jlujxf.com` 小程序的技术研究记录，内容涵盖 HTTP 接口分析、算术验证码 OCR 识别及 GitHub Actions 定时任务配置。
+<p align="center"><a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></a> <a href="https://github.com/samoyed24/fuck-jxf/actions/workflows/signin.yml"><img src="https://img.shields.io/github/actions/workflow/status/samoyed24/fuck-jxf/signin.yml?style=flat-square&logo=githubactions&logoColor=white&label=Auto%20Sign-in" alt="GitHub Actions" /></a> <a href="#使用第三方定时服务准时触发cron-joborg"><img src="https://img.shields.io/badge/Cron-cron--job.org-F97316?style=flat-square&logo=clockify&logoColor=white" alt="External Cron" /></a> <a href="https://github.com/samoyed24/fuck-jxf/stargazers"><img src="https://img.shields.io/github/stars/samoyed24/fuck-jxf?style=flat-square&logo=github&color=F59E0B" alt="GitHub Stars" /></a> <a href="https://github.com/samoyed24/fuck-jxf/commits/main"><img src="https://img.shields.io/github/last-commit/samoyed24/fuck-jxf?style=flat-square&logo=git&logoColor=white" alt="Last Commit" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-WTFPL%20v2-16A34A?style=flat-square" alt="License" /></a></p>
+
+</div>
+
+> **⚠️ 仅供学习与技术研究，请勿用于真实考勤打卡。**
 
 ## 免责声明
 
