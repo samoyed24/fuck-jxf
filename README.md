@@ -6,7 +6,7 @@
 
 **吉林大学计算机科学与技术学院「计小福」（`jlujxf.com`）自动打卡脚本**
 
-<p align="center"><a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></a> <a href="https://github.com/samoyed24/fuck-jxf/actions/workflows/signin.yml"><img src="https://img.shields.io/github/actions/workflow/status/samoyed24/fuck-jxf/signin.yml?style=flat-square&logo=githubactions&logoColor=white&label=Auto%20Sign-in" alt="GitHub Actions" /></a> <a href="#使用第三方定时服务准时触发cron-joborg"><img src="https://img.shields.io/badge/Cron-cron--job.org-F97316?style=flat-square&logo=clockify&logoColor=white" alt="External Cron" /></a> <a href="https://github.com/samoyed24/fuck-jxf/stargazers"><img src="https://img.shields.io/github/stars/samoyed24/fuck-jxf?style=flat-square&logo=github&color=F59E0B" alt="GitHub Stars" /></a> <a href="https://github.com/samoyed24/fuck-jxf/commits/main"><img src="https://img.shields.io/github/last-commit/samoyed24/fuck-jxf?style=flat-square&logo=git&logoColor=white" alt="Last Commit" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-WTFPL%20v2-16A34A?style=flat-square" alt="License" /></a></p>
+<p align="center"><a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></a> <a href="https://github.com/samoyed24/fuck-jxf/actions/workflows/signin.yml"><img src="https://img.shields.io/github/actions/workflow/status/samoyed24/fuck-jxf/signin.yml?style=flat-square&logo=githubactions&logoColor=white&label=Auto%20Sign-in" alt="GitHub Actions" /></a> <a href="#使用第三方定时服务准时触发cron-joborg可选但强烈建议"><img src="https://img.shields.io/badge/Cron-cron--job.org-F97316?style=flat-square&logo=clockify&logoColor=white" alt="External Cron" /></a> <a href="https://github.com/samoyed24/fuck-jxf/stargazers"><img src="https://img.shields.io/github/stars/samoyed24/fuck-jxf?style=flat-square&logo=github&color=F59E0B" alt="GitHub Stars" /></a> <a href="https://github.com/samoyed24/fuck-jxf/commits/main"><img src="https://img.shields.io/github/last-commit/samoyed24/fuck-jxf?style=flat-square&logo=git&logoColor=white" alt="Last Commit" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-WTFPL%20v2-16A34A?style=flat-square" alt="License" /></a></p>
 
 </div>
 
@@ -14,7 +14,7 @@
 
 ## 免责声明
 
-- 本项目仅作为协议分析与自动化流程的技术研究样本，**不建议在真实考勤场景中使用**。
+- 本项目仅作为协议分析与自动化流程的技术研究样本，**禁止在真实考勤场景中使用**。
 - 仅限用于本人拥有且有权访问的账号，严禁用于他人账号、批量操作、商业用途或任何未授权测试。
 - 使用脚本产生的一切后果（包括但不限于违反所在单位/学校规定或相关条款）均由使用者本人承担，作者不承担任何责任。
 
@@ -60,7 +60,7 @@
 
 </details>
 
-### 使用第三方定时服务准时触发（cron-job.org）
+### 使用第三方定时服务准时触发（cron-job.org，可选但强烈建议）
 
 通过外部定时服务调用 GitHub REST API 的 `workflow_dispatch` 接口，可以在北京时间指定时刻准时拉起签到 workflow（且不受 GitHub 60 天不活跃停用 `schedule` 的限制）。下面以免费的 [cron-job.org](https://cron-job.org) 为例，默认配置为**每周一北京时间 08:00** 执行：
 
@@ -215,6 +215,7 @@ python signin.py --force    # 忽略「当天已有记录 / 当前在行程内�
 - **未收到通知**：确认对应开关开启、通道必填项完整（SMTP 密码须填授权码）、检查垃圾箱及 Actions 运行日志；若当天已由另一个定时触发完成签到，后续重复触发会静默跳过且不再发通知。
 - **需要强制补签**：当天已有记录或处于行程内时脚本默认跳过，若确认小程序记录无效需要重签，可在 GitHub Actions 手动运行并勾选 `force`（或本地加 `--force`）。
 - **验证码识别失败**：默认重试 6 次，若持续失败可能是目标接口验证码格式变更。
+- **其他问题**：建议优先使用 Agent（如 Codex、Antigravity、Claude Code、DeepSeek Harness 等）结合运行日志自行排障；若确认为项目代码问题，欢迎直接提交 PR。
 
 ---
 
